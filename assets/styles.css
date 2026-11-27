@@ -102,6 +102,17 @@ input,select,textarea{font-family:inherit;font-size:1rem}
 /* 1~4호 도구 탭: 좁은 화면에서는 짧은 이름(tab-mini)으로 4개 탭을 한 줄에 표시 */
 .nav .tab-mini{display:none}
 
+/* 4개 탭 + 섹션 링크가 한 줄에 다 들어가지 않는 폭에서는 줄을 바꿔 잘림 없이 전부 보이게 */
+@media (max-width:1180px){
+  .nav{flex-wrap:wrap;overflow-x:visible;row-gap:6px}
+}
+/* 도구 탭이 한 줄에 다 들어가지 않는 폭(휴대폰·세로 태블릿)에서는 짧은 이름으로 전환 */
+@media (max-width:900px){
+  .nav .tab-full{display:none}
+  .nav .tab-mini{display:inline}
+  .nav a.nav-tool{padding:7px 9px}
+}
+
 .header-call{
   display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
   background:var(--navy);color:#fff;font-weight:700;font-size:.9rem;
@@ -573,16 +584,13 @@ input,select,textarea{font-family:inherit;font-size:1rem}
   .hub-side{position:sticky;top:88px}
 }
 @media (max-width:719px){
-  html{scroll-padding-top:118px}
+  html{scroll-padding-top:158px}
   .header-inner{gap:10px;min-height:60px;flex-wrap:nowrap}
   .brand-text span{display:none}
   .brand-text strong{font-size:.92rem}
-  .nav{margin-left:0;order:3;width:100%;padding-bottom:10px;flex-wrap:wrap;overflow-x:visible;row-gap:6px}
+  .nav{margin-left:0;order:3;width:100%;padding-bottom:10px}
   .header-inner{flex-wrap:wrap;padding-top:10px}
   .nav a{font-size:.85rem;padding:6px 9px}
-  .nav .tab-full{display:none}
-  .nav .tab-mini{display:inline}
-  .nav a.nav-tool{padding:7px 9px}
   .header-call{margin-left:auto;padding:9px 12px;font-size:.82rem}
   .hero{padding-top:34px}
   .hero-actions .btn{flex:1 1 100%}
@@ -596,7 +604,8 @@ input,select,textarea{font-family:inherit;font-size:1rem}
 @media (max-width:400px){
   .brand-text strong{font-size:.86rem}
   .header-call span{display:none}
-  .nav a.nav-tool{padding:6px 7px;font-size:.79rem}
+  .nav{column-gap:4px}
+  .nav a.nav-tool{padding:6px 6px;font-size:.78rem}
 }
 
 @media (prefers-reduced-motion:reduce){

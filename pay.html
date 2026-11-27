@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>일용직 공수·일당·세금 정산기 | 임채호 행정사 사무소</title>
+<meta name="description" content="기준 일당과 공수만 넣으면 일용근로소득 원천징수(1일 15만원 공제·초과분 2.7%)·사업소득 3.3%·소개수수료까지 계산해 실수령액과 정산 명세서를 만들어 드립니다. 소액부징수 1,000원 기준 반영.">
+<meta name="author" content="임채호 행정사 사무소">
+<meta name="theme-color" content="#0F2C4C">
+<meta name="robots" content="index,follow">
+<meta name="format-detection" content="telephone=no">
+
+<!-- Open Graph / SNS 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="임채호 행정사 사무소">
+<meta property="og:title" content="일용직 공수·일당·세금 정산기 | 임채호 행정사 사무소">
+<meta property="og:description" content="일당과 공수만 넣으면 일용근로소득 원천징수 2.7%, 사업소득 3.3%, 소개수수료까지 계산해 최종 실수령액과 정산 명세서를 바로 뽑습니다.">
+<meta property="og:image" content="https://lim3624-cloud.github.io/inhuga-hub/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="일용직 공수·일당·세금 정산기 — 임채호 행정사 사무소">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="일용직 공수·일당·세금 정산기 | 임채호 행정사 사무소">
+<meta name="twitter:description" content="공수와 일당만 넣으면 실수령액과 정산 명세서가 바로 나옵니다. 일용근로소득 2.7%·사업소득 3.3% 비교.">
+<meta name="twitter:image" content="https://lim3624-cloud.github.io/inhuga-hub/assets/og-image.png">
+<link rel="canonical" href="https://lim3624-cloud.github.io/inhuga-hub/pay.html">
+<meta property="og:url" content="https://lim3624-cloud.github.io/inhuga-hub/pay.html">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/pay.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "일용직 공수·일당·세금 정산기",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "description": "기준 일당과 공수로 일용근로소득 원천징수(1일 15만원 공제·2.7%)·사업소득 3.3%·소개수수료를 계산해 최종 실수령액과 정산 명세서를 출력하는 무료 계산기.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "provider": {
+    "@type": "ProfessionalService",
+    "name": "임채호 행정사 사무소",
+    "telephone": "+82-10-3358-5668",
+    "email": "lim3624@naver.com",
+    "areaServed": ["인천광역시 계양구", "인천광역시 서해구", "서울특별시", "경기도"]
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calc">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="임채호 행정사 사무소 — 처음으로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none"><rect width="32" height="32" rx="9" fill="#0F2C4C"/><path d="M16 7.5l6.5 3.2v5.4c0 4.1-2.7 7.1-6.5 8.4-3.8-1.3-6.5-4.3-6.5-8.4v-5.4z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M13.2 15.8l2 2 3.6-4" stroke="#8FB7F2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong>임채호 행정사 사무소</strong>
+        <span>일용직 공수 · 일당 · 세금 정산</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="nav-tool" href="index.html"><span class="tab-full">① 창업 인허가</span><span class="tab-mini">① 인허가</span></a>
+      <a class="nav-tool" href="relief.html"><span class="tab-full">② 행정처분 구제</span><span class="tab-mini">② 처분구제</span></a>
+      <a class="nav-tool is-current" href="pay.html" aria-current="page"><span class="tab-full">③ 일용직 정산</span><span class="tab-mini">③ 일용직</span></a>
+      <a class="nav-tool" href="text.html"><span class="tab-full">④ 글자수·서식</span><span class="tab-mini">④ 글자수</span></a>
+    </nav>
+    <a class="header-call" href="tel:01033585668">
+      <span aria-hidden="true">☎</span> 010-3358-5668
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= 히어로 ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">일당 · 공수 · 원천징수 한 번에</p>
+        <h1>일용직 공수·일당·세금 <span class="accent">정산기</span></h1>
+        <p class="hero-sub">기준 일당과 공수만 넣으면 일용근로소득 원천징수(1일 15만원 공제, 초과분 2.7%)와 사업소득 3.3%, 소개수수료까지 계산해 <strong>최종 실수령액</strong>과 <strong>정산 명세서</strong>를 만들어 드립니다.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#calc">정산 계산하기</a>
+          <a class="btn btn-ghost btn-lg" href="#result">계산 결과 보기</a>
+        </div>
+        <ul class="hero-tags">
+          <li>일용근로 2.7%</li>
+          <li>사업소득 3.3%</li>
+          <li>소액부징수 1,000원</li>
+          <li>명세서 · 문자 복사</li>
+        </ul>
+      </div>
+      <aside class="hero-card" aria-labelledby="hero-card-title">
+        <p class="hero-card-title" id="hero-card-title">계산 항목</p>
+        <ol class="hero-list">
+          <li><span aria-hidden="true">01</span><div><strong>기준 일당</strong><em>15만 · 18만 · 20만 · 25만 빠른 선택</em></div></li>
+          <li><span aria-hidden="true">02</span><div><strong>공수 · 근무일수</strong><em>0.5 ~ 2.0공수, 날짜별 합산</em></div></li>
+          <li><span aria-hidden="true">03</span><div><strong>세금 · 공제 방식</strong><em>일용 2.7% · 사업소득 3.3% · 비과세</em></div></li>
+          <li><span aria-hidden="true">04</span><div><strong>소개수수료 · 추가 공제</strong><em>알선요금 %, 식대·장비 공제</em></div></li>
+        </ol>
+        <p class="hero-card-foot">입력한 내용은 서버로 전송·저장되지 않습니다.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 정산 입력 ================= -->
+  <section id="calc" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">30초 입력</p>
+        <h2>일당과 공수를 넣어 주세요</h2>
+        <p class="lead">기본값(일당 20만원 · 1.0공수 · 5일)이 들어 있어 바로 결과가 보입니다. 숫자만 바꾸면 실수령액이 실시간으로 다시 계산됩니다.</p>
+      </div>
+
+      <form id="calc-form" class="panel calc" novalidate>
+
+        <fieldset class="fieldset">
+          <legend><span class="num" aria-hidden="true">1</span>기준 일당 <span class="req">필수</span></legend>
+          <p class="hint">1공수(하루 8시간) 기준 일당입니다. 현장 단가가 다르면 직접 넣으세요.</p>
+          <div class="wage-block">
+            <div class="money-field">
+              <input id="wage" name="wage" type="text" inputmode="numeric" autocomplete="off"
+                     aria-label="기준 일당(원)" placeholder="200,000" value="200,000">
+              <span class="unit" aria-hidden="true">원</span>
+            </div>
+            <div class="chip-row" role="group" aria-label="일당 빠른 선택">
+              <button type="button" class="chip-btn" data-wage="150000">15만 원</button>
+              <button type="button" class="chip-btn" data-wage="180000">18만 원</button>
+              <button type="button" class="chip-btn" data-wage="200000">20만 원</button>
+              <button type="button" class="chip-btn" data-wage="250000">25만 원</button>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend><span class="num" aria-hidden="true">2</span>공수 · 근무일 <span class="req">필수</span></legend>
+          <p class="hint">0.5공수는 반나절(4시간)입니다. 날짜별로 공수가 다르면 ‘날짜별 입력’으로 한 줄씩 넣으세요.</p>
+
+          <div class="seg-wrap">
+            <div class="seg" role="group" aria-label="공수 입력 방식">
+              <button type="button" class="seg-btn" data-mode="simple" aria-pressed="true">단순 계산 (공수 × 일수)</button>
+              <button type="button" class="seg-btn" data-mode="daily" aria-pressed="false">날짜별 입력</button>
+            </div>
+          </div>
+
+          <div id="pane-simple" class="share-grid">
+            <div>
+              <p class="sub-opt-label block-label">1일 공수</p>
+              <div class="chip-row" role="group" aria-label="공수 빠른 선택">
+                <button type="button" class="chip-btn" data-share="0.5">0.5공수</button>
+                <button type="button" class="chip-btn" data-share="1">1.0공수</button>
+                <button type="button" class="chip-btn" data-share="1.5">1.5공수</button>
+                <button type="button" class="chip-btn" data-share="2">2.0공수</button>
+              </div>
+              <div class="inline-fields inline-fields--gap">
+                <div class="inline-field inline-field--share">
+                  <label for="share">직접 입력</label>
+                  <input id="share" name="share" type="number" inputmode="decimal" step="0.1" min="0.1" max="4" value="1">
+                </div>
+              </div>
+            </div>
+            <div>
+              <p class="sub-opt-label block-label">근무 일수</p>
+              <div class="chip-row" role="group" aria-label="근무 일수 빠른 선택">
+                <button type="button" class="chip-btn" data-days="1">1일</button>
+                <button type="button" class="chip-btn" data-days="3">3일</button>
+                <button type="button" class="chip-btn" data-days="5">5일</button>
+                <button type="button" class="chip-btn" data-days="10">10일</button>
+                <button type="button" class="chip-btn" data-days="20">20일</button>
+                <button type="button" class="chip-btn" data-days="26">26일</button>
+              </div>
+              <div class="inline-fields inline-fields--gap">
+                <div class="inline-field inline-field--days">
+                  <label for="days">직접 입력 (1~31일)</label>
+                  <input id="days" name="days" type="number" inputmode="numeric" step="1" min="1" max="31" value="5">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="pane-daily" class="day-block" hidden>
+            <div id="day-list" class="day-list"></div>
+            <div class="day-actions">
+              <button type="button" class="btn btn-outline" id="add-row">날짜 행 추가</button>
+              <button type="button" class="btn btn-outline" id="add-row-today">오늘 날짜로 추가</button>
+              <button type="button" class="btn btn-text" id="clear-rows">행 모두 지우기</button>
+            </div>
+            <div class="day-sum" id="day-sum" aria-live="polite"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend><span class="num" aria-hidden="true">3</span>세금 · 공제 방식 <span class="req">필수</span></legend>
+          <p class="hint">근로계약 형태에 맞게 고르세요. 일당·시간급으로 일하는 근로계약이면 ‘일용근로소득 원천징수’가 원칙입니다.</p>
+          <div class="options options--stage" id="opt-tax">
+            <label class="opt">
+              <input type="radio" name="tax" value="daily" checked>
+              <span class="opt-box">
+                <strong>일용근로소득 원천징수 (2.7%)</strong>
+                <em>1일 15만 원 공제 후 초과분의 2.7% + 지방소득세 10%</em>
+                <span class="opt-state" aria-hidden="true">선택</span>
+              </span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="tax" value="business">
+              <span class="opt-box">
+                <strong>사업소득 3.3%</strong>
+                <em>소득세 3% + 지방소득세 0.3% — 사업자·프리랜서 계약</em>
+                <span class="opt-state" aria-hidden="true">선택</span>
+              </span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="tax" value="none">
+              <span class="opt-box">
+                <strong>비과세 · 세전 그대로</strong>
+                <em>세금 없이 지급액만 계산 (별도 정산·상용 전환 등)</em>
+                <span class="opt-state" aria-hidden="true">선택</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="sub-opt" id="basis-box">
+            <span class="sub-opt-label">지급 방식 — 소액부징수 판단 단위</span>
+            <div class="seg" role="group" aria-label="지급 방식">
+              <button type="button" class="seg-btn" data-basis="lump" aria-pressed="true">일괄 지급 (한 번에 정산)</button>
+              <button type="button" class="seg-btn" data-basis="daily" aria-pressed="false">일별 지급 (매일)</button>
+            </div>
+            <p class="sub-opt-hint">소득세가 1,000원 미만이면 징수하지 않습니다(소액부징수). 판단은 <strong>실제 지급 단위</strong>로 합니다 — 며칠 치를 한꺼번에 주면 일별 세액을 더한 합계로 판단합니다(국세청 집행기준).</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend><span class="num" aria-hidden="true">4</span>소개수수료 · 추가 수당/공제 <span class="optional">선택</span></legend>
+          <p class="hint">비워 두면 0원으로 계산합니다. 소개수수료는 임금 총액 기준으로 뺍니다.</p>
+          <div class="extra-grid">
+            <div class="extra-field">
+              <label for="fee">소개수수료 · 알선요금 (%)</label>
+              <div class="money-field money-field--sm">
+                <input id="fee" name="fee" type="number" inputmode="decimal" step="0.1" min="0" max="50" value="0"
+                       aria-describedby="fee-hint">
+                <span class="unit" aria-hidden="true">%</span>
+              </div>
+              <p class="field-hint" id="fee-hint">상한: 구인자 30%(건설일용 10%), 구직자 1%(서면계약). 건설일용 대리수령은 동의서 필요.</p>
+            </div>
+            <div class="extra-field">
+              <label for="non-tax">비과세 수당 (1일, 원)</label>
+              <div class="money-field money-field--sm">
+                <input id="non-tax" name="nonTax" type="text" inputmode="numeric" autocomplete="off" value="0"
+                       aria-describedby="nontax-hint">
+                <span class="unit" aria-hidden="true">원</span>
+              </div>
+              <p class="field-hint" id="nontax-hint">식대(월 20만 원 한도) 등 비과세 요건을 갖춘 수당만 넣으세요. 지급액에는 더해집니다.</p>
+            </div>
+            <div class="extra-field">
+              <label for="other-ded">기타 공제 (정산 총액, 원)</label>
+              <div class="money-field money-field--sm">
+                <input id="other-ded" name="otherDed" type="text" inputmode="numeric" autocomplete="off" value="0"
+                       aria-describedby="other-hint">
+                <span class="unit" aria-hidden="true">원</span>
+              </div>
+              <p class="field-hint" id="other-hint">장비·작업복·숙식 등 실제 공제액. 임금 전액 지급 원칙(근로기준법 제43조)에 유의하세요.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend><span class="num" aria-hidden="true">5</span>명세서에 표시할 이름 <span class="optional">선택</span></legend>
+          <p class="hint">복사·인쇄할 정산 명세서에 함께 들어갑니다. 비워 두어도 계산은 그대로 됩니다.</p>
+          <div class="extra-grid">
+            <div class="extra-field">
+              <label for="worker-name">근로자 성명</label>
+              <input class="text-input" id="worker-name" name="workerName" type="text" maxlength="20" autocomplete="off" placeholder="예) 홍길동">
+            </div>
+            <div class="extra-field">
+              <label for="site-name">현장 · 업체명</label>
+              <input class="text-input" id="site-name" name="siteName" type="text" maxlength="40" autocomplete="off" placeholder="예) ○○건설 ○○현장">
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="calc-actions">
+          <button type="button" class="btn btn-text" id="reset-btn">기본값으로</button>
+          <a class="btn btn-soft" href="#result">계산 결과 보기</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= 정산 결과 ================= -->
+  <section id="result" class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">실시간 정산 결과</p>
+        <h2>최종 실수령액과 명세서</h2>
+        <p class="lead" id="result-lead" aria-live="polite">일당과 공수를 넣으면 여기에 실수령액이 표시됩니다.</p>
+      </div>
+
+      <div id="result-empty" class="empty" hidden>
+        <p class="empty-title">계산할 수 있는 값이 없습니다.</p>
+        <p class="empty-sub" id="empty-sub">기준 일당(1원 이상)과 공수·근무일수를 확인해 주세요.</p>
+        <a class="btn btn-outline" href="#calc">입력하러 가기</a>
+      </div>
+
+      <div id="result-body"></div>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn-outline" id="print-btn">명세서 인쇄 · PDF 저장</button>
+        <a class="btn btn-primary" href="tel:01033585668">정산·신고 상담 전화</a>
+      </div>
+
+      <p class="result-note">본 계산기는 일반 참고용이며, 실제 4대보험 가입 요건·원천징수 신고는 관할 세무서 및 세무사 확인이 필요합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 안내 · FAQ ================= -->
+  <section id="guide" class="section">
+    <div class="wrap guide-grid">
+      <div>
+        <div class="section-head section-head--left">
+          <p class="eyebrow">이용 안내</p>
+          <h2>계산 전에 확인하실 사항</h2>
+        </div>
+        <div class="notice">
+          <p class="notice-title">참고용 계산기입니다</p>
+          <p><strong>본 계산기는 일반 참고용이며, 실제 4대보험 가입 요건·원천징수 신고는 관할 세무서 및 세무사 확인이 필요합니다.</strong> 세무 신고·장부 처리는 세무사 영역이고, 이 도구는 일당·공수 기준의 지급액과 원천징수액을 미리 확인하는 용도입니다.</p>
+        </div>
+        <ul class="guide-list">
+          <li><strong>기준일은 2026년 11월 27일입니다.</strong> 소득세법 제47조(1일 15만 원 공제)·제59조(세액공제 55%)·제129조(6%)·제134조, 지방세법 제103조의13 기준이며, 이후 법령이 바뀌면 실제와 다를 수 있습니다.</li>
+          <li><strong>공제는 하루 단위로 적용됩니다.</strong> 1일 15만 원 공제는 며칠 치를 한꺼번에 지급해도 근로일별로 적용합니다. 그래서 여러 날 합계액에 15만 원을 한 번만 빼면 안 됩니다.</li>
+          <li><strong>소액부징수는 지급 단위로 판단합니다.</strong> 원천징수할 소득세가 1,000원 미만이면 징수하지 않습니다(소득세법 제86조). 일별로 주면 날마다, 한꺼번에 주면 합계로 판단합니다.</li>
+          <li><strong>입력 정보는 저장하지 않습니다.</strong> 모든 계산은 브라우저 안에서 끝나고 서버로 보내지 않습니다.</li>
+          <li><strong>4대보험은 이 계산에 포함되지 않습니다.</strong> 일용근로자의 고용보험·산재보험 적용 요건은 업종·근로일수에 따라 달라 근로복지공단 확인이 필요합니다.</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="section-head section-head--left">
+          <p class="eyebrow">자주 묻는 질문</p>
+          <h2>FAQ</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>일용직인데 3.3%를 떼던데요?</summary>
+            <p>3.3%는 사업소득(프리랜서·인적용역) 원천징수입니다. 근로계약에 따라 일당·시간급으로 일하는 일용근로자라면 3.3%가 아니라 <strong>1일 15만 원을 빼고 남은 금액의 2.7%</strong>(소득세)와 그 10%(지방소득세)를 뗍니다. 사업자등록이 없는 근로자를 3.3%로 처리하면 원천징수 방식이 달라지므로 계약 형태를 먼저 확인하세요.</p>
+          </details>
+          <details>
+            <summary>하루 15만 원 이하면 세금이 0원인가요?</summary>
+            <p>네. 일당이 15만 원 이하이면 공제액이 일당 전액이라 소득세·지방소득세가 0원입니다. 15만 원을 넘어도 하루 소득세가 1,000원 미만이면 소액부징수로 징수하지 않습니다(일당 약 187,000원까지). 다만 세금이 0원이어도 일용근로소득 지급명세서는 제출해야 합니다.</p>
+          </details>
+          <details>
+            <summary>며칠 치를 한꺼번에 주면 세금이 달라지나요?</summary>
+            <p>달라집니다. 소액부징수는 지급 단위로 판단하기 때문입니다. 예를 들어 일당 18만 원은 하루씩 주면 하루 소득세 810원이라 0원이지만, 2일 치 36만 원을 한 번에 주면 1,620원(지방소득세 160원)을 뗍니다. 이 계산기의 ‘지급 방식’에서 두 경우를 비교해 볼 수 있습니다.</p>
+          </details>
+          <details>
+            <summary>0.5공수(반나절)는 어떻게 계산하나요?</summary>
+            <p>그날 지급액(일당 × 0.5)을 기준으로 15만 원을 뺍니다. 일당 20만 원의 반공수면 10만 원이라 공제 후 금액이 0원이고 세금도 0원입니다. 공제는 하루 단위라 반공수 날이 많아도 세금이 붙지 않는 경우가 많습니다.</p>
+          </details>
+          <details>
+            <summary>소개수수료는 몇 %까지 받을 수 있나요?</summary>
+            <p>국내유료직업소개요금 고시상 구인자에게는 고용기간 임금의 30% 이하(건설일용은 10% 이하), 구직자에게는 1% 이하이며 구직자 요금은 사전 서면계약이 있어야 합니다. 건설일용·간병·파출은 별지 서식의 대리수령 동의서로 구직자가 사업주에게서 대신 받아 전달할 수 있습니다(직업안정법 제19조 제3항).</p>
+          </details>
+          <details>
+            <summary>3개월 넘게 같은 현장에 나가면 어떻게 되나요?</summary>
+            <p>같은 고용주에게 3개월(건설공사는 1년) 이상 계속 고용되면 일용근로자가 아니라 일반근로자로 봅니다. 이때는 근로소득 간이세액표로 원천징수하고 연말정산 대상이 되며, 4대보험 요건도 달라집니다. 이 계산기의 ‘비과세·세전 그대로’는 그런 별도 정산을 가정할 때만 쓰세요.</p>
+          </details>
+          <details>
+            <summary>일용근로소득 지급명세서는 언제 내나요?</summary>
+            <p>지급일이 속하는 달의 다음 달 말일까지 홈택스에서 제출합니다. 연말정산 대상이 아니고, 원천징수로 과세가 종료됩니다(분리과세).</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <strong>임채호 행정사 사무소</strong>
+      <p>인천 계양·서해구 · 수도권 인허가·행정 서류 지원</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="index.html">① 창업 인허가 진단기</a></li>
+      <li><a href="relief.html">② 행정처분 구제 진단기</a></li>
+      <li><a href="text.html">④ 글자수·서식 도구</a></li>
+      <li><a href="tel:01033585668">전화 010-3358-5668</a></li>
+      <li><a href="mailto:lim3624@naver.com">메일 lim3624@naver.com</a></li>
+      <li><a href="https://blog.naver.com/lim3624" target="_blank" rel="noopener">네이버 블로그</a></li>
+      <li><a href="https://kmong.com/gig/870758" target="_blank" rel="noopener">크몽</a></li>
+    </ul>
+    <div class="footer-legal">
+      <p><strong>본 계산기는 일반 참고용이며, 실제 4대보험 가입 요건·원천징수 신고는 관할 세무서 및 세무사 확인이 필요합니다.</strong> 세무 신고·세무 대리는 세무사 업무 영역이며, 이 페이지는 계산 결과를 제공할 뿐 신고를 대행하지 않습니다.</p>
+      <p>계산 기준: 소득세법 제47조·제59조·제86조·제129조·제134조, 지방세법 제103조의13(특별징수 10%), 국내유료직업소개요금 등 고시.</p>
+      <p class="footer-copy">기준일 2026년 11월 27일 · © 임채호 행정사 사무소</p>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <div class="noscript">정산 결과는 브라우저의 자바스크립트가 켜져 있어야 표시됩니다. 전화 010-3358-5668로 문의하시면 같은 내용을 안내해 드립니다.</div>
+</noscript>
+
+<div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script src="assets/pay.js" defer></script>
+</body>
+</html>

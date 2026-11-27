@@ -1,4 +1,4 @@
-# 창업 인허가 1분 자가진단기 · 작은 허브
+# 행정 실무 도구 4종 · 작은 허브
 
 임채호 행정사 사무소의 외부 배포용 정적 웹사이트입니다.
 서버·빌드 없이 GitHub Pages, Netlify, Vercel, Cloudflare Pages 어디에나 그대로 올릴 수 있습니다.
@@ -6,6 +6,10 @@
 - 배포 주소: https://lim3624-cloud.github.io/inhuga-hub/
 - 1호 도구 — 창업 인허가 1분 자가진단기: `index.html`
 - 2호 도구 — 영업정지·행정처분 1분 대응 진단기: `relief.html`
+- 3호 도구 — 일용직 공수·일당·세금 정산기: `pay.html`
+- 4호 도구 — 글자수 세기 · 실무 서식 템플릿: `text.html`
+
+네 페이지 모두 헤더에 1~4호 탭(`① 창업 인허가` · `② 행정처분 구제` · `③ 일용직 정산` · `④ 글자수·서식`)이 같은 순서로 들어가고, 좁은 화면(720px 이하)에서는 짧은 이름(`① 인허가` · `② 처분구제` · `③ 일용직` · `④ 글자수`)으로 바뀌어 한 줄에 표시됩니다. 탭 스타일은 `assets/styles.css`의 `.nav .tab-mini` 규칙 하나에서 관리합니다.
 
 ## 파일 구성
 
@@ -13,18 +17,28 @@
 inhuga-hub/
 ├─ index.html                 # 1호 도구 — 창업 인허가 자가진단(모든 섹션)
 ├─ relief.html                # 2호 도구 — 영업정지·행정처분 대응 진단(기한 D-day)
+├─ pay.html                   # 3호 도구 — 일용직 공수·일당·세금 정산기
+├─ text.html                  # 4호 도구 — 글자수 세기·실무 서식 템플릿
 ├─ assets/
-│  ├─ styles.css              # 공통 디자인(네이비 #0F2C4C · 포인트 블루 #1F6FEB)
+│  ├─ styles.css              # 공통 디자인(네이비 #0F2C4C · 포인트 블루 #1F6FEB) + 1~4호 탭
 │  ├─ app.js                  # 1호 자가진단 로직 + 상담 폼(문자·메일·복사)
 │  ├─ relief.js               # 2호 기한 계산·절차·증빙 로직 + 상담 폼
 │  ├─ relief.css              # 2호 전용 스타일(D-day·절차 카드)
+│  ├─ pay.js                  # 3호 정산 로직(원천징수 2.7%·사업소득 3.3%·소개수수료)
+│  ├─ pay.css                 # 3호 전용 스타일(KPI·정산 명세서·인쇄)
+│  ├─ text.js                 # 4호 글자수·진행률·서식 템플릿·정리 도구
+│  ├─ text.css                # 4호 전용 스타일(편집기·지표·템플릿)
 │  ├─ og-image.png            # SNS 미리보기 이미지 1200×630
 │  └─ favicon.svg
 ├─ tools/
 │  ├─ validate.py             # 1호 정적 검증 + 75개 조합 실행 테스트
 │  ├─ validate_relief.py      # 2호 정적 검증 + 기한·D-day 경계값 테스트
+│  ├─ validate_pay.py         # 3호 정산 로직 실행 테스트
+│  ├─ validate_text.py        # 4호 글자수·템플릿·정리 로직 실행 테스트
 │  ├─ browser_check.py        # 1호 브라우저 동작·반응형 점검(선택)
 │  ├─ browser_check_relief.py # 2호 브라우저 점검(선택)
+│  ├─ browser_check_pay.py    # 3호 브라우저 점검(선택)
+│  ├─ browser_check_text.py   # 4호 브라우저 점검(선택)
 │  ├─ make_og_image.py        # og-image.png 재생성
 │  └─ shots/                  # 점검용 스크린샷
 └─ .nojekyll                  # GitHub Pages의 Jekyll 처리 생략
@@ -46,7 +60,7 @@ python3 -m http.server 8000
 
 1. github.com 로그인 → **New repository** → 이름 예: `inhuga-hub` → **Public** → Create.
 2. 저장소 첫 화면의 **uploading an existing file** 클릭.
-3. 이 폴더의 `index.html`, `assets` 폴더(안의 파일 4개), `.nojekyll` 을 끌어다 놓고 **Commit changes**.
+3. 이 폴더의 `index.html`, `relief.html`, `pay.html`, `text.html`, `assets` 폴더, `.nojekyll` 을 끌어다 놓고 **Commit changes**.
 4. **Settings → Pages** → Source: **Deploy from a branch**, Branch: **main**, 폴더 **/ (root)** → Save.
 5. 1~2분 뒤 `https://아이디.github.io/inhuga-hub/` 주소로 열립니다.
 
@@ -83,6 +97,9 @@ git push -u origin main
 
 - **1호 진단 내용**: `assets/app.js` 상단의 `INDUSTRIES`(업종 5종), `AREAS`(면적 5구간), `STAGES`(단계 3종), `AREA_NOTES`(면적별 주의사항), `CHECKS`(준비 체크)를 고칩니다.
 - **2호 진단 내용**: `assets/relief.js` 상단의 `STAGES`(사전통지·본 처분·기한 미확인), `FIELDS`(분야 4종), `COMMON_DOCS`(증빙 체크리스트), `deadlines()`(기한 계산)를 고칩니다.
+- **3호 정산 기준**: `assets/pay.js` 상단의 일당·공수·원천징수(1일 15만원 공제, 초과분 2.7%)·사업소득 3.3%·소액부징수 1,000원·소개수수료율을 고칩니다. 세율·고시가 바뀌면 푸터의 계산 기준 조문도 함께 갱신합니다.
+- **4호 지표·템플릿**: `assets/text.js`의 글자수·원고지·읽기시간 계산과 `TEMPLATES`(내용증명·탄원서·블로그·자기소개서 4종)를 고칩니다.
+- **1~4호 헤더 탭**: 네 HTML의 `<nav class="nav">` 안 `a.nav-tool` 4개(문구·순서·`is-current`·`aria-current`)를 같게 유지합니다. 짧은 이름은 `<span class="tab-mini">`, 긴 이름은 `<span class="tab-full">`에 넣고, 표시 전환은 `assets/styles.css`의 `.nav .tab-mini` 규칙이 담당합니다.
 - **문구·연락처**: `index.html`·`relief.html`의 사무소·푸터 영역과 각 JS의 `CONTACT` 객체를 함께 맞춥니다.
 - **색·여백**: `assets/styles.css` 맨 위 `:root` 변수만 바꾸면 전체 톤이 바뀝니다.
 
@@ -91,13 +108,15 @@ git push -u origin main
 ```bash
 python3 tools/validate.py
 python3 tools/validate_relief.py
+python3 tools/validate_pay.py
+python3 tools/validate_text.py
 ```
 
 검증 도구 준비(최초 1회): `pip install esprima quickjs`
 
 - HTML 태그 짝·중복 id·label/앵커 대상·참조 파일 존재
 - CSS 중괄호 균형
-- JS 문법(esprima)과 1호 75개 조합 · 2호 12개 조합 실행 테스트
+- JS 문법(esprima)과 1호 75개 조합 · 2호 12개 조합 · 3호 정산 85건 · 4호 지표·템플릿 실행 테스트
 - 2호는 기한 계산(의견제출 10·14일, 심판 90·180일, 과태료 60일)과 D-day 경계값(당일·7일·경과), 윤년까지 검증
 - 문자·메일 링크 인코딩, 전화번호 자동 포맷, 메시지 본문 구성
 
@@ -107,5 +126,6 @@ python3 tools/validate_relief.py
 
 - 푸터의 **“세무 신고·등기 등 전문 영역은 해당 전문가(세무사·법무사) 확인이 필요합니다.”** 문구는 삭제하지 않습니다.
 - `relief.html`의 **“행정소송 등 법원 소송 절차는 변호사 확인이 필요합니다.”** 문구는 삭제하지 않습니다(업역 경계).
+- `pay.html`의 **“세무 신고·세무 대리는 세무사 업무 영역이며, 이 페이지는 계산 결과를 제공할 뿐 신고를 대행하지 않습니다.”** 문구는 삭제하지 않습니다(업역 경계).
 - 진단 결과는 참고용 안내이며, 기준일(2026년 11월 27일)을 푸터에 표시합니다. 법령·기준이 바뀌면 기준일과 내용을 함께 갱신합니다.
 - 상담 폼은 서버로 전송·저장하지 않습니다. 문자·메일 앱을 통해서만 사무소에 전달됩니다.

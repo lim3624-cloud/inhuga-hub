@@ -90,6 +90,15 @@ input,select,textarea{font-family:inherit;font-size:1rem}
   transition:background .18s,color .18s;
 }
 .nav a:hover{background:var(--navy-50);color:var(--navy)}
+
+/* 도구 전환 탭 (1호 창업 인허가 · 2호 행정처분 구제) */
+.nav a.nav-tool{
+  border:1px solid var(--line);background:var(--navy-50);color:var(--navy);font-weight:800;
+}
+.nav a.nav-tool:hover{background:var(--navy-100);color:var(--navy)}
+.nav a.nav-tool.is-current{background:var(--navy);color:#fff;border-color:var(--navy)}
+.nav a.nav-tool.is-current:hover{background:var(--navy-800);color:#fff}
+
 .header-call{
   display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
   background:var(--navy);color:#fff;font-weight:700;font-size:.9rem;
@@ -97,6 +106,13 @@ input,select,textarea{font-family:inherit;font-size:1rem}
   transition:transform .18s,background .18s;
 }
 .header-call:hover{background:var(--navy-800);transform:translateY(-1px)}
+
+/* ==================== 도구 상호 연결 띠 ==================== */
+.crosslink{background:var(--white);border-bottom:1px solid var(--line)}
+.crosslink-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding-top:16px;padding-bottom:16px}
+.crosslink p{font-size:.9rem;color:var(--ink-soft);line-height:1.6}
+.crosslink strong{color:var(--navy);font-weight:800}
+.crosslink .btn{padding:10px 16px;font-size:.87rem}
 
 /* ============================ 히어로 ============================ */
 .hero{

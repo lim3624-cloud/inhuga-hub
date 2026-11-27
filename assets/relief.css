@@ -1,0 +1,97 @@
+/* ==========================================================================
+   임채호 행정사 사무소 — 영업정지·행정처분 1분 대응 진단기 (2호 도구)
+   styles.css 위에 얹는 페이지 전용 스타일
+   ========================================================================== */
+
+/* ============================ 날짜 입력 ============================ */
+.date-row{display:grid;gap:14px}
+.date-row .field{max-width:280px}
+.date-presets{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chip-btn{
+  border:1.5px solid var(--line);border-radius:999px;background:#fff;
+  color:var(--ink-soft);font-size:.82rem;font-weight:700;padding:8px 14px;cursor:pointer;
+  transition:border-color .16s,background .16s,color .16s;
+}
+.chip-btn:hover{border-color:var(--navy);background:var(--navy-50);color:var(--navy)}
+.chip-btn:active{transform:translateY(1px)}
+.field-error{
+  margin:12px 0 0;font-size:.84rem;font-weight:700;color:#A32B1F;
+  background:#FDF1EF;border:1px solid #F5D2CD;border-radius:10px;padding:9px 12px;
+}
+.date-hint{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;line-height:1.75}
+.date-hint strong{color:var(--navy);font-weight:800}
+input[type="date"]{min-height:46px;color:var(--ink)}
+input[type="date"]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.6}
+
+/* ============================ 결과 헤드라인 ============================ */
+.result-headline{
+  font-size:1.02rem;font-weight:800;color:var(--navy);letter-spacing:-.01em;
+  margin:0 0 16px;padding-left:14px;border-left:4px solid var(--blue);line-height:1.5;
+}
+
+/* ============================ 기한 D-day ============================ */
+.card--dday{border-color:#D9E6FA;background:linear-gradient(180deg,#F8FBFF,#fff)}
+.dl-basis{
+  font-size:.8rem;font-weight:700;color:var(--muted);
+  background:var(--navy-50);border:1px solid var(--line);border-radius:9px;
+  padding:8px 12px;margin-bottom:12px;
+}
+.dl-list{display:grid;gap:9px}
+.dl{
+  display:flex;align-items:flex-start;gap:14px;
+  border:1px solid var(--line);border-left-width:4px;border-radius:12px;
+  background:#fff;padding:13px 15px;
+}
+.dl--ok{border-left-color:var(--blue)}
+.dl--soon{border-left-color:var(--warn);background:#FFFCF5}
+.dl--today{border-left-color:#C43D2F;background:#FEF7F6}
+.dl--past{border-left-color:#8C9BAD;background:#F7F8FA}
+.dl-main{min-width:0;flex:1 1 auto;display:grid;gap:3px}
+.dl-main strong{font-size:.95rem;font-weight:800;color:var(--ink)}
+.dl-main em{font-style:normal;font-size:.8rem;font-weight:700;color:var(--blue-700)}
+.dl-main p{font-size:.82rem;color:var(--muted);line-height:1.6}
+.dl-badge{
+  flex:0 0 auto;align-self:center;min-width:62px;text-align:center;
+  font-size:.86rem;font-weight:800;letter-spacing:.01em;color:#fff;
+  background:var(--navy);border-radius:999px;padding:7px 10px;
+}
+.dl--soon .dl-badge{background:var(--warn)}
+.dl--today .dl-badge{background:#C43D2F}
+.dl--past .dl-badge{background:#8C9BAD}
+.dl-foot{margin-top:12px;font-size:.78rem;color:var(--muted);line-height:1.65}
+.dl-empty{
+  background:var(--navy-50);border:1px dashed var(--line-strong);border-radius:12px;padding:16px;
+}
+.dl-empty strong{display:block;font-size:.92rem;color:var(--navy);margin-bottom:4px}
+.dl-empty p{font-size:.85rem;color:var(--muted)}
+
+/* ============================ 과징금 · 절차 ============================ */
+.swap-note{font-size:.9rem;color:var(--ink-soft);line-height:1.72}
+.procs{display:grid;gap:16px}
+.proc{display:flex;gap:13px;align-items:flex-start}
+.proc-num{
+  flex:0 0 auto;width:26px;height:26px;border-radius:9px;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--navy);color:#fff;font-size:.78rem;font-weight:800;margin-top:2px;
+}
+.proc-body{min-width:0;display:grid;gap:6px}
+.proc-body strong{font-size:.96rem;font-weight:800;color:var(--navy);letter-spacing:-.01em}
+.proc-body .law{display:inline-block;width:fit-content;margin-top:0}
+.proc-body p{font-size:.88rem;color:var(--ink-soft);line-height:1.7}
+
+/* ============================ 반응형 ============================ */
+@media (min-width:720px){
+  .date-row{grid-template-columns:280px 1fr;align-items:end}
+  .dl-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:719px){
+  .dl{padding:12px 13px;gap:10px}
+  .dl-badge{min-width:56px;font-size:.8rem;padding:6px 9px}
+  .proc-num{width:24px;height:24px;font-size:.74rem}
+}
+
+/* ============================ 인쇄 ============================ */
+@media print{
+  .dl,.proc,.card{break-inside:avoid}
+  .dl{border-left-width:4px}
+}

@@ -103,8 +103,10 @@ input,select,textarea{font-family:inherit;font-size:1rem}
 .nav .tab-mini{display:none}
 
 /* 4개 탭 + 섹션 링크가 한 줄에 다 들어가지 않는 폭에서는 줄을 바꿔 잘림 없이 전부 보이게 */
+.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 @media (max-width:1180px){
   .nav{flex-wrap:wrap;overflow-x:visible;row-gap:6px}
+  .nav-links{flex:0 0 100%;row-gap:4px}
 }
 /* 도구 탭이 한 줄에 다 들어가지 않는 폭(휴대폰·세로 태블릿)에서는 짧은 이름으로 전환 */
 @media (max-width:900px){
@@ -584,7 +586,7 @@ input,select,textarea{font-family:inherit;font-size:1rem}
   .hub-side{position:sticky;top:88px}
 }
 @media (max-width:719px){
-  html{scroll-padding-top:158px}
+  html{scroll-padding-top:146px}
   .header-inner{gap:10px;min-height:60px;flex-wrap:nowrap}
   .brand-text span{display:none}
   .brand-text strong{font-size:.92rem}

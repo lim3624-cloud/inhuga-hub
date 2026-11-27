@@ -609,6 +609,9 @@ input,select,textarea{font-family:inherit;font-size:1rem}
   .nav{column-gap:4px}
   .nav a.nav-tool{padding:6px 6px;font-size:.78rem}
 }
+@media (max-width:360px){
+  .nav-links a{font-size:.78rem;padding:5px 6px}
+}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

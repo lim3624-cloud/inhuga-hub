@@ -4,9 +4,10 @@
    ▣ 링크를 바꿀 때는 이 파일의 PAYMENT_LINKS 값만 고치면 됩니다.
      · 이 파일 하나로 index / relief / pay / text 네 페이지의 버튼이 모두 바뀝니다.
      · products 의 url 이 "" 이면 그 상품은 "판매 준비 중"으로 표시되고,
-       채널 안내(포스타입) 버튼으로 대체됩니다.
+       채널 안내(포스타입·리틀리) 버튼으로 대체됩니다.
      · url 을 채운 뒤 브라우저를 새로 고치면 해당 버튼이 바로 살아납니다.
-   ▣ 2026-12-04 포스타입 판매분(각 15,000P, PDF 24쪽)을 실제 구매 URL로 연결했습니다.
+   ▣ 2026-12-04 포스타입 판매분(각 15,000P, PDF 24쪽)을 실제 구매 URL로 연결하고,
+     리틀리 공개 페이지(https://litt.ly/lim3624)를 판매 채널로 함께 안내합니다.
      · 비자·출입국 대행 서비스는 출입국 대행기관 등록 전이라 싣지 않습니다.
    ▣ 상품을 새로 넣으려면 products 에 항목을 추가하고,
      CATALOG 에 이름·설명을 넣은 뒤, PAGE_OFFERS 의 원하는 페이지 목록에 키를 넣으세요.
@@ -21,7 +22,8 @@
     /* 판매 채널 (상품 링크가 비어 있을 때 안내용으로 쓰입니다) */
     channels: {
       kmong: 'https://kmong.com/gig/870758',
-      postype: 'https://www.postype.com/@chaeho-admin'
+      postype: 'https://www.postype.com/@chaeho-admin',
+      littly: 'https://litt.ly/lim3624'
     },
 
     /* 개별 상품 링크 — 포스타입 실제 구매 URL */
@@ -244,7 +246,7 @@
     }
   };
 
-  var CHANNEL_LABEL = { kmong: '크몽', postype: '포스타입' };
+  var CHANNEL_LABEL = { kmong: '크몽', postype: '포스타입', littly: '리틀리' };
 
   /* ======================================================================
      4. 렌더
@@ -318,7 +320,7 @@
     if (allChannels) {
       html += '<p class="offer-channels"><span>판매 채널</span>' + allChannels + '</p>';
     }
-    html += '<p class="offer-disclaimer">결제와 환불은 각 판매 채널(크몽·포스타입)의 정책을 따릅니다. ' +
+    html += '<p class="offer-disclaimer">결제와 환불은 각 판매 채널(크몽·포스타입·리틀리)의 정책을 따릅니다. ' +
       '자료는 일반 정보이며 법률·세무 자문이 아닙니다. 실제 인허가 가능 여부와 구비서류는 관할 기관의 확인이 필요합니다.</p>';
     root.innerHTML = html;
   }

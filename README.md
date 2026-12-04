@@ -28,6 +28,7 @@ inhuga-hub/
 │  ├─ pay.css                 # 3호 전용 스타일(KPI·정산 명세서·인쇄)
 │  ├─ text.js                 # 4호 글자수·진행률·서식 템플릿·정리 도구
 │  ├─ text.css                # 4호 전용 스타일(편집기·지표·템플릿)
+│  ├─ payment-links.js        # 페이지별 유료 자료(포스타입·크몽) 연결 설정과 렌더
 │  ├─ og-image.png            # SNS 미리보기 이미지 1200×630
 │  └─ favicon.svg
 ├─ tools/
@@ -102,6 +103,22 @@ git push -u origin main
 - **1~4호 헤더 탭**: 네 HTML의 `<nav class="nav">` 안 `a.nav-tool` 4개(문구·순서·`is-current`·`aria-current`)를 같게 유지합니다. 짧은 이름은 `<span class="tab-mini">`, 긴 이름은 `<span class="tab-full">`에 넣고, 표시 전환은 `assets/styles.css`의 `.nav .tab-mini` 규칙이 담당합니다.
 - **문구·연락처**: `index.html`·`relief.html`의 사무소·푸터 영역과 각 JS의 `CONTACT` 객체를 함께 맞춥니다.
 - **색·여백**: `assets/styles.css` 맨 위 `:root` 변수만 바꾸면 전체 톤이 바뀝니다.
+
+## 유료 자료 연결
+
+네 페이지의 `</main>` 앞에 유료 자료 섹션(`<section id="offer">`)이 있고, `assets/payment-links.js`가 내용을 채웁니다.
+
+| 페이지 | 연결되는 상품 |
+|---|---|
+| `index.html` | 포스타입 06·04·09·08권 + 크몽 인허가 서류 작성 패키지 |
+| `relief.html` | 포스타입 01권(과태료) · 05권(영업정지 의견제출서) · 02권(행정심판) |
+| `pay.html` | 일용직 정산 서식 모음 — 발행 준비 중 |
+| `text.html` | 포스타입 07권(내용증명·이행최고서) · 01권(과태료 의견진술서) |
+
+- 링크·상품명은 `assets/payment-links.js` 하나에서 관리합니다(`PAYMENT_LINKS` · `CATALOG` · `PAGE_OFFERS`).
+- `products` 값이 `""` 이면 그 카드는 **판매 준비 중**으로 표시됩니다.
+- 포스타입 상품은 모두 15,000P(1P=1원), PDF 24쪽입니다. 가격·구성이 바뀌면 각 상품 페이지와 `CATALOG`의 `meta`를 함께 고칩니다.
+- 비자·출입국 대행 서비스는 출입국 대행기관 등록 전이라 싣지 않습니다(자가접수 PDF만 안내).
 
 ### 검증
 

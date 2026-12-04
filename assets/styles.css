@@ -627,3 +627,43 @@ input,select,textarea{font-family:inherit;font-size:1rem}
   .card,.result-bar{box-shadow:none;break-inside:avoid}
   .result-bar{background:#0F2C4C !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* ============================ 유료 자료 (PAYMENT_LINKS) ============================ */
+.offer-head{max-width:44rem;margin-bottom:clamp(22px,3.4vw,34px)}
+.offer-head h2{font-size:clamp(1.45rem,3.2vw,1.95rem);color:var(--navy)}
+.offer-head .lead{margin-top:12px;color:var(--muted);font-size:1rem;line-height:1.65}
+.offer-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.offer-card{
+  display:flex;flex-direction:column;gap:10px;
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-sm);padding:clamp(20px,2.6vw,26px);
+}
+.offer-tag{
+  align-self:flex-start;margin:0;padding:4px 10px;border-radius:999px;
+  background:var(--navy-50);color:var(--navy-700);font-size:.74rem;font-weight:800;letter-spacing:.02em;
+}
+.offer-card h3{margin:0;font-size:1.1rem;color:var(--navy);line-height:1.4}
+.offer-desc{margin:0;font-size:.92rem;color:var(--ink-soft);line-height:1.65}
+.offer-meta{margin:0;font-size:.86rem;font-weight:800;color:var(--blue-700)}
+.offer-points{margin:2px 0 0;padding-left:18px;display:grid;gap:6px}
+.offer-points li{font-size:.88rem;color:var(--muted);line-height:1.55}
+.offer-actions{margin-top:auto;padding-top:8px;display:flex;flex-direction:column;gap:8px}
+.btn.is-disabled{
+  background:#F1F4F9;color:#7B8797;border-color:var(--line);cursor:default;pointer-events:none;
+}
+.offer-note{margin:0;font-size:.78rem;color:var(--muted);line-height:1.6}
+.offer-note a{font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.offer-disclaimer{
+  margin:20px 0 0;padding-top:14px;border-top:1px solid var(--line);
+  font-size:.78rem;color:var(--muted);line-height:1.65;
+}
+@media print{.offer-head,.offer-grid,.offer-disclaimer,#offer{display:none !important}}
+.offer-channels{
+  margin:16px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  font-size:.82rem;color:var(--muted);
+}
+.offer-channels span{font-weight:800;color:var(--navy-700)}
+.offer-channels a{
+  font-weight:700;color:var(--navy-700);text-decoration:underline;text-underline-offset:2px;
+}
+.offer-channels a:hover{color:var(--blue-700)}

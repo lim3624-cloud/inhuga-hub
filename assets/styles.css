@@ -83,7 +83,7 @@ input,select,textarea{font-family:inherit;font-size:1rem}
 .brand-text{display:flex;flex-direction:column;line-height:1.2;min-width:0}
 .brand-text strong{font-size:1rem;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
 .brand-text span{font-size:.72rem;color:var(--muted);font-weight:600;letter-spacing:.01em;white-space:nowrap}
-.nav{display:flex;gap:6px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav{display:flex;align-items:center;gap:6px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
 .nav a{
   color:var(--ink-soft);font-weight:600;font-size:.93rem;padding:8px 12px;border-radius:9px;white-space:nowrap;

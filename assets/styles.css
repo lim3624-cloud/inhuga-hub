@@ -104,6 +104,7 @@ input,select,textarea{font-family:inherit;font-size:1rem}
 
 /* 4개 탭 + 섹션 링크가 한 줄에 다 들어가지 않는 폭에서는 줄을 바꿔 잘림 없이 전부 보이게 */
 .nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav-links a{padding:8px 9px}
 @media (max-width:1180px){
   .nav{flex-wrap:wrap;overflow-x:visible;row-gap:6px}
   .nav-links{flex:0 0 100%;row-gap:4px}

@@ -623,8 +623,8 @@ input,select,textarea{font-family:inherit;font-size:1rem}
 @media (max-width:400px){
   .brand-text strong{font-size:.86rem}
   .header-call span{display:none}
-  .nav{column-gap:3px}
-  .nav a.nav-tool{padding:6px 5px;font-size:.78rem}
+  .nav{column-gap:2px}
+  .nav a.nav-tool{padding:6px 4px;font-size:.78rem}
 }
 @media (max-width:360px){
   .nav-links a{font-size:.78rem;padding:5px 6px}

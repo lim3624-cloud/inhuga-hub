@@ -83,8 +83,7 @@ input,select,textarea{font-family:inherit;font-size:1rem}
 .brand-text{display:flex;flex-direction:column;line-height:1.2;min-width:0}
 .brand-text strong{font-size:1rem;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
 .brand-text span{font-size:.72rem;color:var(--muted);font-weight:600;letter-spacing:.01em;white-space:nowrap}
-.nav{display:flex;align-items:center;gap:6px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-.nav::-webkit-scrollbar{display:none}
+.nav{display:flex;align-items:center;gap:6px;margin-left:auto;scrollbar-width:none}
 .nav a{
   color:var(--ink-soft);font-weight:600;font-size:.93rem;padding:8px 10px;border-radius:9px;white-space:nowrap;
   transition:background .18s,color .18s;
@@ -102,13 +101,10 @@ input,select,textarea{font-family:inherit;font-size:1rem}
 /* 1~5호 도구 탭: 좁은 화면에서는 짧은 이름(tab-mini)으로 5개 탭을 한 줄에 표시 */
 .nav .tab-mini{display:none}
 
-/* 4개 탭 + 섹션 링크가 한 줄에 다 들어가지 않는 폭에서는 줄을 바꿔 잘림 없이 전부 보이게 */
-.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.nav-links a{padding:8px 9px}
-@media (max-width:1180px){
-  .nav{flex-wrap:wrap;overflow-x:visible;row-gap:6px}
-  .nav-links{flex:0 0 100%;row-gap:4px}
-}
+/* 5개 탭 + 섹션 링크가 한 줄에 다 들어가지 않으므로 탭을 첫 줄, 섹션 링크를 둘째 줄에 둔다 */
+.nav{flex-wrap:wrap;row-gap:6px}
+.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:0 0 100%;row-gap:4px}
+.nav-links a{padding:6px 9px}
 /* 도구 탭이 한 줄에 다 들어가지 않는 폭(휴대폰·세로 태블릿)에서는 짧은 이름으로 전환 */
 @media (max-width:900px){
   .nav .tab-full{display:none}

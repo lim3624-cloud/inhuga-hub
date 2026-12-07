@@ -99,7 +99,7 @@ input,select,textarea{font-family:inherit;font-size:1rem}
 .nav a.nav-tool.is-current{background:var(--navy);color:#fff;border-color:var(--navy)}
 .nav a.nav-tool.is-current:hover{background:var(--navy-800);color:#fff}
 
-/* 1~4호 도구 탭: 좁은 화면에서는 짧은 이름(tab-mini)으로 4개 탭을 한 줄에 표시 */
+/* 1~5호 도구 탭: 좁은 화면에서는 짧은 이름(tab-mini)으로 5개 탭을 한 줄에 표시 */
 .nav .tab-mini{display:none}
 
 /* 4개 탭 + 섹션 링크가 한 줄에 다 들어가지 않는 폭에서는 줄을 바꿔 잘림 없이 전부 보이게 */
@@ -129,6 +129,23 @@ input,select,textarea{font-family:inherit;font-size:1rem}
 .crosslink p{font-size:.9rem;color:var(--ink-soft);line-height:1.6}
 .crosslink strong{color:var(--navy);font-weight:800}
 .crosslink .btn{padding:10px 16px;font-size:.87rem}
+
+/* ==================== 다른 도구 모음 (5호 연결) ==================== */
+.toolband{background:var(--navy-50);border-bottom:1px solid var(--line);padding:20px 0}
+.toolband-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:12px}
+.toolband-head h2{font-size:1rem;color:var(--navy);letter-spacing:-.01em}
+.toolband-head p{font-size:.82rem;color:var(--muted)}
+.toolgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.toolcard{display:flex;flex-direction:column;gap:3px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:13px 15px 14px;color:var(--ink-soft);transition:border-color .18s,box-shadow .18s,transform .18s}
+.toolcard:hover{border-color:var(--blue);box-shadow:var(--shadow);transform:translateY(-2px)}
+.toolcard-no{display:flex;align-items:center;gap:6px;font-size:.76rem;font-weight:800;color:var(--blue);letter-spacing:.02em}
+.toolcard strong{font-size:.94rem;font-weight:800;color:var(--navy);line-height:1.42}
+.toolcard-desc{font-size:.82rem;line-height:1.55;color:var(--muted)}
+.toolcard--new{border-color:#BCD3F6;box-shadow:0 1px 2px rgba(31,111,235,.08)}
+.toolcard--new:hover{border-color:var(--blue)}
+.badge-new{font-style:normal;font-size:.62rem;font-weight:800;letter-spacing:.06em;color:#fff;background:var(--blue);border-radius:5px;padding:2px 5px;line-height:1}
+@media (max-width:860px){.toolgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.toolcard--new{grid-column:1/-1}}
+@media (max-width:520px){.toolgrid{grid-template-columns:1fr}.toolband{padding:16px 0}}
 
 /* ============================ 히어로 ============================ */
 .hero{

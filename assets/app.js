@@ -15,10 +15,9 @@
      ====================================================================== */
 
   var CONTACT = {
-    phone: '010-3358-5668',
-    tel: 'tel:01033585668',
     smsNumber: '010-3358-5668',
     email: 'lim3624@naver.com',
+    talk: 'https://talk.naver.com/WOWSLVB',
     blog: 'https://blog.naver.com/lim3624',
     kmong: 'https://kmong.com/gig/870758',
     office: '임채호 행정사 사무소',
@@ -496,7 +495,7 @@
       lines.push('· 아직 자가진단을 마치지 않았습니다.');
     }
     lines.push('');
-    lines.push('— ' + CONTACT.office + ' · ' + CONTACT.phone);
+    lines.push('— ' + CONTACT.office + ' · 문자 ' + CONTACT.smsNumber + ' · 이메일 ' + CONTACT.email + ' · 네이버 톡톡 ' + CONTACT.talk);
     return lines.join('\n');
   }
 
@@ -526,7 +525,7 @@
       lines.push('[미확인] ' + r.pending.map(function (p) { return p.label; }).join(', '));
     }
     lines.push('');
-    lines.push('— ' + CONTACT.office + ' · ' + CONTACT.phone);
+    lines.push('— ' + CONTACT.office + ' · 문자 ' + CONTACT.smsNumber + ' · 이메일 ' + CONTACT.email + ' · 네이버 톡톡 ' + CONTACT.talk);
     return lines.join('\n');
   }
 

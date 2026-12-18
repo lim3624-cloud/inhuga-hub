@@ -18,10 +18,9 @@
      ====================================================================== */
 
   var CONTACT = {
-    phone: '010-3358-5668',
-    tel: 'tel:01033585668',
     smsNumber: '010-3358-5668',
     email: 'lim3624@naver.com',
+    talk: 'https://talk.naver.com/WOWSLVB',
     blog: 'https://blog.naver.com/lim3624',
     kmong: 'https://kmong.com/gig/870758',
     simpan: 'https://www.simpan.go.kr',
@@ -670,7 +669,7 @@
       lines.push('· 아직 진단을 마치지 않았습니다.');
     }
     lines.push('');
-    lines.push('— ' + CONTACT.office + ' · ' + CONTACT.phone);
+    lines.push('— ' + CONTACT.office + ' · 문자 ' + CONTACT.smsNumber + ' · 이메일 ' + CONTACT.email + ' · 네이버 톡톡 ' + CONTACT.talk);
     return lines.join('\n');
   }
 
@@ -705,7 +704,7 @@
     lines.push('[다음 단계] ' + r.nextStep);
     lines.push('');
     lines.push('※ 행정소송 등 법원 소송 절차는 변호사 확인이 필요합니다.');
-    lines.push('— ' + CONTACT.office + ' · ' + CONTACT.phone);
+    lines.push('— ' + CONTACT.office + ' · 문자 ' + CONTACT.smsNumber + ' · 이메일 ' + CONTACT.email + ' · 네이버 톡톡 ' + CONTACT.talk);
     return lines.join('\n');
   }
 

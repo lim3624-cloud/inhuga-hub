@@ -17,9 +17,9 @@
      ====================================================================== */
 
   var CONTACT = {
-    phone: '010-3358-5668',
-    tel: 'tel:01033585668',
+    smsNumber: '010-3358-5668',
     email: 'lim3624@naver.com',
+    talk: 'https://talk.naver.com/WOWSLVB',
     blog: 'https://blog.naver.com/lim3624',
     kmong: 'https://kmong.com/gig/870758',
     office: '임채호 행정사 사무소'

@@ -496,7 +496,7 @@ input,select,textarea{font-family:inherit;font-size:1rem}
   font-size:.83rem;color:var(--muted);
 }
 .quick-contact p{margin:0;line-height:1.55;text-align:center}
-/* 상담 창구 3종 (네이버 톡톡 · 문자 · 이메일) */
+/* 상담 창구 (네이버 톡톡 · 상담신청 폼 · 이메일 · 네이버 플레이스) */
 .channel-list{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .channel-btn{
   display:flex;flex-direction:column;gap:2px;align-items:flex-start;

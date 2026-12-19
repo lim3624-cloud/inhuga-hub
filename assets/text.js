@@ -17,9 +17,11 @@
      ====================================================================== */
 
   var CONTACT = {
-    smsNumber: '010-3358-5668',
     email: 'lim3624@naver.com',
     talk: 'https://talk.naver.com/WOWSLVB',
+    form: 'https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform',
+    place: 'https://pcmap.place.naver.com/place/3406616719/home',
+    hub: 'https://lim3624-cloud.github.io/inhuga-hub/',
     blog: 'https://blog.naver.com/lim3624',
     kmong: 'https://kmong.com/gig/870758',
     office: '임채호 행정사 사무소'

@@ -4,7 +4,7 @@
 
    구성
    1) 상수·진단 데이터 (분야 4종 · 단계 3종 · 증빙 체크리스트)
-   2) 순수 함수 (기한 계산, 진단, 결과 렌더, 메시지 생성, 문자·메일 링크)
+   2) 순수 함수 (기한 계산, 진단, 결과 렌더, 메시지 생성, 상담 링크)
    3) 화면 연결 (init)
 
    ※ 안내 범위: 행정청에 대한 구제 절차(의견제출·청문·행정심판·집행정지).
@@ -18,9 +18,11 @@
      ====================================================================== */
 
   var CONTACT = {
-    smsNumber: '010-3358-5668',
     email: 'lim3624@naver.com',
     talk: 'https://talk.naver.com/WOWSLVB',
+    form: 'https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform',
+    place: 'https://pcmap.place.naver.com/place/3406616719/home',
+    hub: 'https://lim3624-cloud.github.io/inhuga-hub/',
     blog: 'https://blog.naver.com/lim3624',
     kmong: 'https://kmong.com/gig/870758',
     simpan: 'https://www.simpan.go.kr',
@@ -669,7 +671,8 @@
       lines.push('· 아직 진단을 마치지 않았습니다.');
     }
     lines.push('');
-    lines.push('— ' + CONTACT.office + ' · 문자 ' + CONTACT.smsNumber + ' · 이메일 ' + CONTACT.email + ' · 네이버 톡톡 ' + CONTACT.talk);
+    lines.push('— ' + CONTACT.office + ' · 이메일 ' + CONTACT.email + ' · 네이버 톡톡 ' + CONTACT.talk);
+    lines.push('— 상담신청 폼 ' + CONTACT.form + ' · 네이버 플레이스 ' + CONTACT.place + ' · 인허가 허브 ' + CONTACT.hub);
     return lines.join('\n');
   }
 
@@ -704,15 +707,9 @@
     lines.push('[다음 단계] ' + r.nextStep);
     lines.push('');
     lines.push('※ 행정소송 등 법원 소송 절차는 변호사 확인이 필요합니다.');
-    lines.push('— ' + CONTACT.office + ' · 문자 ' + CONTACT.smsNumber + ' · 이메일 ' + CONTACT.email + ' · 네이버 톡톡 ' + CONTACT.talk);
+    lines.push('— ' + CONTACT.office + ' · 이메일 ' + CONTACT.email + ' · 네이버 톡톡 ' + CONTACT.talk);
+    lines.push('— 상담신청 폼 ' + CONTACT.form + ' · 네이버 플레이스 ' + CONTACT.place + ' · 인허가 허브 ' + CONTACT.hub);
     return lines.join('\n');
-  }
-
-  function smsHref(body) {
-    var ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
-    var isIOS = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && typeof navigator !== 'undefined' && navigator.maxTouchPoints > 1);
-    var separator = isIOS ? '&' : '?';
-    return 'sms:' + CONTACT.smsNumber + separator + 'body=' + encodeURIComponent(body);
   }
 
   function mailtoHref(subject, body) {
@@ -751,7 +748,6 @@
       renderResult: renderResult,
       buildMessage: buildMessage,
       buildResultText: buildResultText,
-      smsHref: smsHref,
       mailtoHref: mailtoHref,
       formatPhone: formatPhone
     };
@@ -943,12 +939,12 @@
     return values;
   }
 
-  function sendSms() {
+  function sendForm() {
     var values = validate();
     if (!values) return;
-    var text = buildMessage(values, diagnose(STATE));
-    window.location.href = smsHref(text);
-    showToast('문자 앱을 열었습니다. 전송 버튼을 눌러 주세요.');
+    copyText(buildMessage(values, diagnose(STATE)));
+    window.open(CONTACT.form, '_blank', 'noopener');
+    showToast('상담신청 폼을 열었습니다. 복사된 내용을 붙여넣어 주세요.');
   }
 
   function sendMail() {
@@ -966,7 +962,7 @@
     var text = buildMessage(values, diagnose(STATE));
     copyText(text).then(function (ok) {
       showToast(ok
-        ? '복사되었습니다. 문자·메일 앱에 붙여넣어 보내 주세요.'
+        ? '복사되었습니다. 상담신청 폼·메일·톡톡에 붙여넣어 보내 주세요.'
         : '복사가 되지 않았습니다. 오른쪽 내용을 길게 눌러 직접 복사해 주세요.');
     });
   }
@@ -1072,7 +1068,7 @@
     if (requestForm) {
       requestForm.addEventListener('submit', function (event) {
         event.preventDefault();
-        sendSms();
+        sendForm();
       });
       ['input', 'change'].forEach(function (type) {
         requestForm.addEventListener(type, function (event) {
@@ -1095,8 +1091,13 @@
       });
     }
 
-    var smsBtn = document.getElementById('btn-sms');
-    if (smsBtn) smsBtn.addEventListener('click', sendSms);
+    var formBtn = document.getElementById('btn-form');
+    if (formBtn) formBtn.addEventListener('click', function (event) {
+      var values = validate();
+      if (!values) { event.preventDefault(); return; }
+      copyText(buildMessage(values, diagnose(STATE)));
+      showToast('진단·문의 내용을 복사했습니다. 상담신청 폼에 붙여넣어 주세요.');
+    });
     var mailBtn = document.getElementById('btn-mail');
     if (mailBtn) mailBtn.addEventListener('click', sendMail);
     var copyBtn = document.getElementById('btn-copy');

@@ -594,10 +594,9 @@
       '<div class="card-head"><h3>명세서 · 공유 문구</h3><span class="count">' + esc(r.basisLabel) + '</span></div>' +
       '<div class="copy-actions">' +
         '<button type="button" class="btn btn-navy" data-copy="sheet">정산 명세서 복사하기</button>' +
-        '<button type="button" class="btn btn-primary" data-copy="share">문자(SMS)·카톡 공유용 텍스트 복사</button>' +
-        '<button type="button" class="btn btn-outline btn--wide" data-copy="sms">문자 앱 열기 (본문 자동 입력)</button>' +
+        '<button type="button" class="btn btn-primary" data-copy="share">카톡·메신저 공유용 텍스트 복사</button>' +
       '</div>' +
-      '<p class="copy-hint">복사한 뒤 문자·카카오톡·엑셀에 붙여넣으세요. 명세서에는 일자별 내역까지 들어갑니다.</p>' +
+      '<p class="copy-hint">복사한 뒤 카카오톡·메신저·엑셀에 붙여넣으세요. 명세서에는 일자별 내역까지 들어갑니다.</p>' +
       '</section>';
   }
 
@@ -707,13 +706,6 @@
     return lines.join('\n');
   }
 
-  function smsHref(body) {
-    var ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
-    var isIOS = /iPad|iPhone|iPod/.test(ua);
-    var separator = isIOS ? '&' : '?';
-    return 'sms:' + separator + 'body=' + encodeURIComponent(body);
-  }
-
   /* 테스트용 내보내기 (브라우저에서는 무시됨) */
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
@@ -732,7 +724,6 @@
       renderResult: renderResult,
       buildSheetText: buildSheetText,
       buildShareText: buildShareText,
-      smsHref: smsHref,
       shortDate: shortDate
     };
   }
@@ -942,15 +933,10 @@
       showToast('먼저 일당과 공수를 입력해 주세요.');
       return;
     }
-    var text = kind === 'share' || kind === 'sms' ? buildShareText(r) : buildSheetText(r);
-    if (kind === 'sms') {
-      window.location.href = smsHref(text);
-      showToast('문자 앱을 열었습니다. 받는 사람을 넣고 전송해 주세요.');
-      return;
-    }
+    var text = kind === 'share' ? buildShareText(r) : buildSheetText(r);
     copyText(text).then(function (ok) {
       if (ok) {
-        showToast(kind === 'share' ? '문자·카톡용 문구를 복사했습니다.' : '정산 명세서를 복사했습니다.');
+        showToast(kind === 'share' ? '카톡·메신저 공유용 문구를 복사했습니다.' : '정산 명세서를 복사했습니다.');
       } else {
         showToast('복사가 되지 않았습니다. 화면의 내용을 길게 눌러 직접 복사해 주세요.');
       }

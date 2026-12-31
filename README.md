@@ -1,4 +1,4 @@
-# 행정 실무 도구 15종 · 작은 허브
+# 행정 실무 도구 16종 · 작은 허브
 
 임채호 행정사 사무소의 외부 배포용 정적 웹사이트입니다.
 서버·빌드 없이 GitHub Pages, Netlify, Vercel, Cloudflare Pages 어디에나 그대로 올릴 수 있습니다.
@@ -19,6 +19,7 @@
 - 13호 도구 — 옥외영업(테라스·야장) 변경신고 1분 진단기(같은 GitHub Pages의 별도 폴더): https://lim3624-cloud.github.io/outdoor-dining-check/
 - 14호 도구 — 드론(초경량비행장치) 사용사업 등록 1분 진단기(같은 GitHub Pages의 별도 폴더): https://lim3624-cloud.github.io/drone-biz-check/
 - 15호 도구 — 폐기물 수집·운반업 허가 1분 진단기(같은 GitHub Pages의 별도 폴더): https://lim3624-cloud.github.io/waste-transport-check/
+- 16호 도구 — 공장등록 · 공장설립승인 1분 진단기 (500㎡ 기준)(같은 GitHub Pages의 별도 폴더): https://lim3624-cloud.github.io/factory-check/
 
 네 페이지 모두 헤더에 1~5호 탭(`① 창업 인허가` · `② 행정처분 구제` · `③ 일용직 정산` · `④ 글자수·서식` · `⑤ 장기요양`)이 같은 순서로 들어가고, 좁은 화면(900px 이하)에서는 짧은 이름(`① 인허가` · `② 처분구제` · `③ 일용직` · `④ 글자수` · `⑤ 요양`)으로 바뀌어 한 줄에 표시됩니다. 탭 스타일은 `assets/styles.css`의 `.nav .tab-mini` 규칙 하나에서 관리합니다.
 
@@ -26,7 +27,7 @@
 
 ⑦ 건축물 용도변경·이행강제금 계산기도 같은 이유로 **탭을 늘리지 않고**, `index.html`의 「다른 도구도 함께 쓰세요」 카드와 네 페이지 푸터 링크로 연결합니다(2026-12-18 추가). ⑦은 ⑥과 달리 ② 처분 구제 띠에는 넣지 않았습니다 — 건축물 위반은 사업장 영업정지와 다른 절차라 띠의 문구가 섞이기 때문입니다.
 
-⑧ 음주운전 구제(`dui-check`)·⑨ 외국인 채용 비자(`visa-hire-check`)·⑩ 반려동물 영업 등록(`pet-biz-check`)·⑪ 수입식품등 수입·판매업 등록(`imported-food-check`)·⑫ 위생용품 수입업 영업신고(`hygiene-import-check`)·⑬ 옥외영업(테라스·야장) 변경신고(`outdoor-dining-check`)·⑭ 드론(초경량비행장치) 사용사업 등록(`drone-biz-check`)·⑮ 폐기물 수집·운반업 허가(`waste-transport-check`)은 2026-12-26 `inhuga-hub` 집중 원칙에 따라 같은 「다른 도구도 함께 쓰세요」 그리드와 네 페이지 푸터 링크로 연결합니다. 카드가 13개(③~⑮)가 되어 4열 그리드 네 줄로 놓이고, `NEW` 배지는 가장 최근 도구인 ⑮에만 붙입니다.
+⑧ 음주운전 구제(`dui-check`)·⑨ 외국인 채용 비자(`visa-hire-check`)·⑩ 반려동물 영업 등록(`pet-biz-check`)·⑪ 수입식품등 수입·판매업 등록(`imported-food-check`)·⑫ 위생용품 수입업 영업신고(`hygiene-import-check`)·⑬ 옥외영업(테라스·야장) 변경신고(`outdoor-dining-check`)·⑭ 드론(초경량비행장치) 사용사업 등록(`drone-biz-check`)·⑮ 폐기물 수집·운반업 허가(`waste-transport-check`)·⑯ 공장등록 · 공장설립승인(`factory-check`)은 `inhuga-hub` 집중 원칙에 따라 같은 「다른 도구도 함께 쓰세요」 그리드와 네 페이지 푸터 링크로 연결합니다. 카드가 14개(③~⑯)가 되어 4열 그리드 네 줄로 놓이고, `NEW` 배지는 가장 최근 도구인 ⑯에만 붙입니다.
 
 ### ② 처분 구제와 ⑥ 사장님 구제 진단의 차이
 
@@ -138,7 +139,7 @@ git push -u origin main
 - **1~5호 헤더 탭**: 네 HTML의 `<nav class="nav">` 안 `a.nav-tool` 5개(문구·순서·`is-current`·`aria-current`)를 같게 유지합니다. 짧은 이름은 `<span class="tab-mini">`, 긴 이름은 `<span class="tab-full">`에 넣고, 표시 전환은 `assets/styles.css`의 `.nav .tab-mini` 규칙이 담당합니다.
 - **⑥ 사장님 구제 진단 링크**: 주소가 바뀌면 `index.html`(연결 띠 버튼·도구 카드), `relief.html`(연결 띠 버튼), 네 페이지 푸터의 `https://lim3624-cloud.github.io/sanction-calculator/`를 모두 함께 고칩니다.
 - **⑦ 건축물 용도변경·이행강제금 링크**: 주소가 바뀌면 `index.html`(도구 카드)과 네 페이지 푸터의 `https://lim3624-cloud.github.io/building-use/`를 함께 고칩니다. 문구에서 ②(기한·절차)와 ⑥(금액·감경)의 역할이 섞이지 않게 유지합니다.
-- **⑧·⑨·⑩·⑪·⑫·⑬·⑭·⑮ 링크(dui-check·visa-hire-check·pet-biz-check·imported-food-check·hygiene-import-check·outdoor-dining-check·drone-biz-check·waste-transport-check)**: 주소가 바뀌면 `index.html`의 `.toolgrid` 카드와 네 페이지 푸터의 절대 주소를 함께 고칩니다. 여덟 도구는 같은 `lim3624-cloud.github.io`의 별도 폴더라 `https://lim3624-cloud.github.io/<도구>/` 형식으로 씁니다.
+- **⑧·⑨·⑩·⑪·⑫·⑬·⑭·⑮·⑯ 링크(dui-check·visa-hire-check·pet-biz-check·imported-food-check·hygiene-import-check·outdoor-dining-check·drone-biz-check·waste-transport-check·factory-check)**: 주소가 바뀌면 `index.html`의 `.toolgrid` 카드와 네 페이지 푸터의 절대 주소를 함께 고칩니다. 아홉 도구는 같은 `lim3624-cloud.github.io`의 별도 폴더라 `https://lim3624-cloud.github.io/<도구>/` 형식으로 씁니다.
 - **줄바꿈 금지 표시**: `D-Day`처럼 하이픈에서 끊기면 안 되는 말은 `<span class="nw">`로 감쌉니다(`.nw{white-space:nowrap}`).
 - **문구·연락처**: `index.html`·`relief.html`의 사무소·푸터 영역과 각 JS의 `CONTACT` 객체를 함께 맞춥니다.
 - **색·여백**: `assets/styles.css` 맨 위 `:root` 변수만 바꾸면 전체 톤이 바뀝니다.
